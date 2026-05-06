@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http://localhost:* https://*;">
+  <title>GLPI Notify Desk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div class="title-bar">
+      <div class="title-bar-drag">GLPI Notify Desk</div>
+      <div class="title-bar-controls">
+        <button id="btn-minimize" title="Minimizar">─</button>
+        <button id="btn-close" title="Fechar">✕</button>
+      </div>
+    </div>
+
+    <div id="tela-login" class="tela ativa">
+      <div class="login-container">
+        <div class="login-logo">
+          <div class="logo-icon">📢</div>
+          <h1>GLPI Notify Desk</h1>
+          <p class="login-subtitulo">Notificações em tempo real</p>
+        </div>
+
+        <form id="form-login">
+          <div class="form-grupo">
+            <label for="login">Login GLPI</label>
+            <input type="text" id="login" placeholder="Seu login do GLPI" required>
+          </div>
+
+          <div class="form-grupo">
+            <label for="senha">Senha GLPI</label>
+            <input type="password" id="senha" placeholder="Sua senha do GLPI" required>
+          </div>
+
+          <div class="form-grupo">
+            <label for="servidor">URL do Servidor</label>
+            <input type="url" id="servidor" placeholder="http://localhost:3000" value="http://localhost:3000">
+          </div>
+
+          <button type="submit" class="btn btn-primario" id="btn-entrar">
+            <span class="btn-texto">Entrar</span>
+            <span class="btn-carregando" style="display: none;">Conectando...</span>
+          </button>
+
+          <p class="erro-msg" id="erro-login" style="display: none;"></p>
+        </form>
+
+        <button class="btn btn-secundario" id="btn-ir-config">Configurações iniciais</button>
+      </div>
+    </div>
+
+    <div id="tela-principal" class="tela">
+      <div class="principal-header">
+        <h2>Notificações</h2>
+        <div class="header-acoes">
+          <button id="btn-historico" class="btn-icon" title="Histórico">📋</button>
+          <button id="btn-config" class="btn-icon" title="Configurações">⚙️</button>
+          <span id="badge-nao-lidas" class="badge" style="display: none;">0</span>
+        </div>
+      </div>
+
+      <div id="lista-notificacoes" class="lista-notificacoes">
+        <div class="vazio">
+          <p>Nenhuma notificação ainda</p>
+          <p class="vazio-sub">Suas notificações aparecerão aqui</p>
+        </div>
+      </div>
+
+      <div class="principal-footer">
+        <span id="usuario-nome">Usuário</span>
+        <button id="btn-sair" class="btn-sair">Sair</button>
+      </div>
+    </div>
+
+    <div id="tela-configuracoes" class="tela">
+      <div class="config-header">
+        <button id="btn-voltar-config" class="btn-voltar">← Voltar</button>
+        <h2>Configurações</h2>
+      </div>
+
+      <div class="config-conteudo">
+        <div class="form-grupo">
+          <label for="cfg-servidor">URL do Servidor</label>
+          <input type="url" id="cfg-servidor" placeholder="http://localhost:3000">
+        </div>
+
+        <div class="form-grupo">
+          <label for="cfg-glpi-url">URL do GLPI</label>
+          <input type="url" id="cfg-glpi-url" placeholder="https://seu-glpi.com">
+          <small>URL para abrir chamados ao clicar na notificação</small>
+        </div>
+
+        <div class="config-opcao">
+          <label class="toggle">
+            <input type="checkbox" id="cfg-som">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Som de notificação</span>
+          </label>
+        </div>
+
+        <div class="config-opcao">
+          <label class="toggle">
+            <input type="checkbox" id="cfg-notificacoes">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Desativar notificações</span>
+          </label>
+          <small class="config-aviso">Quando ativado, as notificações do Windows serão silenciadas</small>
+        </div>
+
+        <div class="config-opcao">
+          <label class="toggle">
+            <input type="checkbox" id="cfg-auto-iniciar">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Iniciar com o Windows</span>
+          </label>
+        </div>
+
+        <button id="btn-salvar-config" class="btn btn-primario">Salvar configurações</button>
+        <p class="sucesso-msg" id="msg-sucesso-config" style="display: none;">Configurações salvas!</p>
+      </div>
+    </div>
+
+    <div id="tela-historico" class="tela">
+      <div class="historico-header">
+        <button id="btn-voltar-historico" class="btn-voltar">← Voltar</button>
+        <h2>Histórico</h2>
+      </div>
+
+      <div id="lista-historico" class="lista-historico">
+        <div class="vazio">
+          <p>Nenhum histórico disponível</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

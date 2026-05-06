@@ -1,0 +1,63 @@
+Atue como um arquiteto de software sênior e desenvolvedor full stack.
+
+Preciso desenvolver um sistema chamado GLPI Notify Desk.
+
+Objetivo:
+Criar uma solução integrada ao GLPI da minha empresa para notificar usuários no Windows sempre que seus chamados receberem atualizações.
+
+Arquitetura desejada:
+- Backend em Node.js com Express e Socket.IO
+- App Desktop em Electron
+- Integração com API REST do GLPI
+- Banco de dados PostgreSQL ou SQLite no MVP
+- Comunicação em tempo real via WebSocket
+- Notificações nativas do Windows
+- Segurança com token, HTTPS e controle por usuário
+
+Recursos obrigatórios:
+1. Agrupamento de notificações
+2. Som customizado
+3. Abertura direta do chamado ao clicar na notificação
+4. Integração futura com WhatsApp
+5. Integração futura com Telegram
+
+Fluxo:
+GLPI → Backend → WebSocket → Electron → Notificação Windows
+
+O backend deve:
+- autenticar na API do GLPI;
+- consultar chamados atualizados;
+- identificar usuários relacionados ao chamado;
+- evitar notificações duplicadas;
+- agrupar notificações;
+- enviar eventos ao app Electron;
+- registrar histórico;
+- possuir estrutura modular e profissional.
+
+O app Electron deve:
+- iniciar com o Windows;
+- ficar na bandeja do sistema;
+- exibir notificações nativas do Windows;
+- tocar som customizado;
+- abrir o chamado no navegador ao clicar;
+- ter tela de login;
+- ter tela de configurações;
+- ter tela de histórico de notificações.
+
+Crie primeiro:
+1. arquitetura do projeto;
+2. estrutura de pastas;
+3. modelo do banco de dados;
+4. fluxo de autenticação;
+5. fluxo de notificação;
+6. backend inicial;
+7. aplicativo Electron inicial;
+8. documentação de instalação e execução.
+
+Use nomes de variáveis e comentários em português.
+Siga padrão profissional, modular, seguro e preparado para evolução.
+
+Recomendação final
+1. Primeiro: backend + Electron notificando chamados atualizados
+2. Depois: agrupamento e som
+3. Depois: Telegram

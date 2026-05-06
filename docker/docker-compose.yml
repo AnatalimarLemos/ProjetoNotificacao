@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: glpi_notify_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: glpi_notify
+      POSTGRES_USER: glpi_notify
+      POSTGRES_PASSWORD: sua_senha_segura_aqui
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glpi_notify"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
